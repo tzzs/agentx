@@ -23,8 +23,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "npm run build && cd dist && node --test",
-    "test:one": "npm run build && node --test"
+    "lint:commits": "node scripts/check-commits.mjs",
+    "test": "npm run build && cd dist && node --test --import ../test-support/no-network.mjs",
+    "test:one": "npm run build && node --test --import ./test-support/no-network.mjs"
   },
   "files": [
     "dist/src",
