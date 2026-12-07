@@ -19,6 +19,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Release Please derives versions from commit subjects; the range
+          # check below needs the base branch's history to compare against.
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,6 +34,11 @@ jobs:
         run: npm run lint
       - name: Type-check
         run: npm run typecheck
+      - name: Check commit messages
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: npm run lint:commits -- "origin/$BASE_REF...HEAD"
       - name: Verify package contents
         run: npm pack --dry-run
 
