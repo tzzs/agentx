@@ -13,7 +13,9 @@ import { providerRegistry } from "../src/providers/registry.js";
  */
 
 const repoRoot = new URL("../../", import.meta.url);
-const read = (path: string) => readFileSync(new URL(path, repoRoot), "utf8");
+// Normalize line endings: Windows checkouts turn source files into CRLF, and
+// these checks anchor on line structure.
+const read = (path: string) => readFileSync(new URL(path, repoRoot), "utf8").replace(/\r\n/g, "\n");
 const english = read("README.md");
 const chinese = read("README.zh-CN.md");
 

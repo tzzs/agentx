@@ -9,7 +9,8 @@ import * as catalog from "../src/catalog.js";
  */
 
 const repoRoot = new URL("../../", import.meta.url);
-const read = (path: string) => readFileSync(new URL(path, repoRoot), "utf8");
+// Normalize line endings: Windows checkouts turn source files into CRLF.
+const read = (path: string) => readFileSync(new URL(path, repoRoot), "utf8").replace(/\r\n/g, "\n");
 
 test("the usage core never reaches into the provider adapters", () => {
   for (const file of ["types.ts", "collector.ts", "storage.ts", "cli.ts"]) {
